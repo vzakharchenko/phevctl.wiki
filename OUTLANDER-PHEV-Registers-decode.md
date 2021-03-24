@@ -229,8 +229,7 @@
 | 2    | 00    |      ?      |          ?     |        ?       |
 | 3    | 00    |      KEY_IN_IGN      |          ?     |        ?       |
 | 4    | 00    |      The driver's door is open (BCM_DRV_AJAR)      |          ?     |        ?       |
-| 5    | 00    |      
-The passenger door is open (BCM_PSG_AJAR)      |          ?     |        ?       |
+| 5    | 00    |      The passenger door is open (BCM_PSG_AJAR)      |          ?     |        ?       |
 | 6    | 00    |      Rear right door open (R_R_AJAR)      |          ?     |        ?       |
 | 7    | 00    |      Rear left door open (L_R_AJAR)      |          ?     |        ?       |
 | 8    | 00    |      The trunk is open(TLG_AJAR)      |          ?     |        ?       |
