@@ -130,8 +130,12 @@
 | err1other  | Illegal Access Occurred. |
 # Register 15
 03 4A 41 34 4A 32 34 41 35 58 4B 5A 36 30 37 37 31 32 00 01 
+- VIN code: JA4J24A5XKZ607712
 # Register 16
 02 41 06 42 06 03 FE 00 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      ?       |          ?     |     ?           |
 # Register 17
 01 
 # Register 18
