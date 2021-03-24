@@ -135,10 +135,116 @@
 02 41 06 42 06 03 FE 00 
 | byte | value | description | current value | posible values |
 |------|-------|-------------|---------------|----------------|
-| 1    | 00    |      ?       |          ?     |     ?           |
+| 1    | 02    |      ?       |          ?     |     ?           |
+| 2    | 41    |      ?       |          ?     |     ?           |
+| 3    | 06    |      ?       |          ?     |     ?           |
+| 4    | 42    |      ?       |          ?     |     ?           |
+| 5    | 06    |      ?       |          ?     |     ?           |
+| 6    | 03    |      ?       |          ?     |     ?           |
+| 7    | FE    |      ?       |          ?     |     ?           |
+| 8    | 00    |      ?       |          ?     |     ?           |
 # Register 17
 01 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 01    |      WF_NAV_PRESENT       |          ?     |     ?           |
 # Register 18
 00 00 00 00 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      CHG_SCH_SH       |          ?     |     ?           |
+| 2    | 00    |      ?       |          ?     |     ?           |
+| 3    | 00    |      ?       |          ?     |     ?           |
+| 4    | 00    |      ?       |          ?     |     ?           |
 # Register 1A
-00 00 00 00 00 
+00 00 01 00 00 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      IGN_STAT       |          OFF     |     OFF - 0, ACC-1           |
+| 2    | 00    |      MANUAL_AC_ON       |          ?     |     ?           |
+| 3    | 01    |      ?       |          ?     |     ?           |
+| 4    | 00    |      ?       |          ?     |     ?           |
+
+# Register 1B
+11 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 11    |      TM_CHG_MODE_STAT       |          ?     |               |
+
+# Register 1C
+02 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 02    |      AC_MODE_HOT_STAT(The last AC mode)      |       heating        |      1-cooling, 2-heating, 3-windscreen         |
+# Register 1D
+23 00 00 03 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 23    |      current battery Level       |          35     |      5-94         |
+| 2    | 00    |   BATTERY WARNING STATUS(BATT_LVL_WRN_ON)      |          none     |         none - 0, warning- otherwise      |
+| 3    | 00    |     SLAMP_ACTV (Salon Lamp active ???)      |          ?     |         ?      |
+| 4    | 03    |      HL_SW_MODE      |          ?     |         ?      |
+# Register 1E
+00 00 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      OBC_IN_V_TYPE      |          ?     |        ?       |
+| 2    | 00    |      CHG_STAT      |          ?     |         ?      |
+# Register 1F
+00 FF FF 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      OBCHG_OK_ON      |          ?     |        ?       |
+| 2    | FF    |      CHG_TIME_MIN      |          ?     |         ?      |
+| 2    | FF    |      ?      |          ?     |         ?      |
+# Register 21
+00
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      TM_REG_POINT_STAT      |          ?     |        ?       |
+# Register 22
+00 00 00 00 00 00 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      AC_PRE_MD      |          ?     |        ?       |
+| 2    | 00    |      ?      |          ?     |        ?       |
+| 3    | 00    |      AC_PRE_SH      |          ?     |        ?       |
+| 4    | 00    |      ?      |          ?     |        ?       |
+| 5    | 00    |      AC_PRE_SM      |          ?     |        ?       |
+| 6    | 00    |      ?      |          ?     |        ?       |
+# Register 23
+00 01 00 02 02 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      PRE_AC_ACT      |          none     |        none - 0, activated-1       |
+| 2    | 01    |      THEFT Alarm Status (THEFT_ARM_STAT)      |          active     |        0-inactive, 1-active       |
+| 3    | 00    |      Panic Alarm Status(P_ALARM_STAT)      |          inactive     |        0-inactive, 1-active       |
+| 4    | 02    |      Hazard Lamp status(HAZ_LAMP_STAT)      |          off     |         02-off, 01-0n       |
+| 5    | 02    |      R_LAMP_STAT(Rear Lamp Status???)      |          off     |         02-off, 01-0n        |
+# Register 24
+01 00 00 00 00 00 00 00 00 00 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 01    |      doors Lock status      |          locked     |        02 -unlocked 01 locked     |
+| 2    | 00    |      ?      |          ?     |        ?       |
+| 3    | 00    |      KEY_IN_IGN      |          ?     |        ?       |
+| 4    | 00    |      The driver's door is open (BCM_DRV_AJAR)      |          ?     |        ?       |
+| 5    | 00    |      
+The passenger door is open (BCM_PSG_AJAR)      |          ?     |        ?       |
+| 6    | 00    |      Rear right door open (R_R_AJAR)      |          ?     |        ?       |
+| 7    | 00    |      Rear left door open (L_R_AJAR)      |          ?     |        ?       |
+| 8    | 00    |      The trunk is open(TLG_AJAR)      |          ?     |        ?       |
+| 9    | 00    |      The hood is open(HOOD_AJAR)      |          ?     |        ?       |
+| 10    | 00    |      parking light is actived (LOBEAM_ON)      |          ?     |        ?       |
+# Register 25
+0E 00 FF 
+- 12 Volt Battery Charge Scheduler
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 0e    |    Hour  (BATT_SH)      |          14     |        0-23       |
+| 2    | 00    |     Minutes (BATT_SM)      |          0     |        00       |
+| 3    | FF    |      Charging (BATT_CHG)      |          ?     |        ?       |
+# Register 26
+00 
+
+
