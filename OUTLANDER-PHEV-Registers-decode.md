@@ -74,6 +74,7 @@
 | 1    | 00    |      PRE_AC_STAT       |          none     |     none=0, errACinfo=3           |
 | 2    | 00    |       ?      |        ?       |       ?         |
 | 3    | 00    |        ?     |      ?         |         ?       |
+
 | PRE_AC_STAT  |   |
 |---|---|
 | errACinfo  | Pre A/C has stopped. Possible causes of this are as follows: Door is Open. Main battery level is Low. Drive Battery temperature is Low. |
@@ -83,35 +84,40 @@
 | byte | value | description | current value | posible values |
 |------|-------|-------------|---------------|----------------|
 | 1    | 00    |      AC_ERROR_STAT       |          ?     |     ?           |
+
 # Register 12
 15 03 12 0A 18 23 04 
 - current date
-| byte | value | description | current value | posible values |
+
+| byte | value | description | current value | possible values |
 |------|-------|-------------|---------------|----------------|
-| 1    | 15    |      year       |          21     |     1-99           |
-| 2    | 03    |      month       |          03 (march)    |     1-12           |
+| 1    | 15    |      year       |          21     |     1 to 99           |
+| 2    | 03    |      month       |          03 (march)    |     1 to 12           |
 | 3    | 12    |      day       |          18   |     1-31           |
 | 4    | 0A    |      hour       |          10   |     0-23           |
 | 5    | 18    |      minutes       |          24   |     0-59           |
 | 6    | 23    |      seconds       |          35   |     0-59           |
 | 7    | 4    |      day of week       |          Thursday(4)   |     1-7           |
+
 # Register 13
 00 
+
 | byte | value | description | current value | posible values |
 |------|-------|-------------|---------------|----------------|
 | 1    | 00    |      BUP_ERROR_STAT       |          ?     |     ?           |
 # Register 14
 00 00 00 00 00 00 00 
-- Theft Alarm
-| byte | value | description | current value | posible values |
+- Theft Alarm  
+
+| byte | value | description | current value | possible values |
 |------|-------|-------------|---------------|----------------|
-| 1    | 00    |      year of alarm      |          none     |     1-99           |
+| 1    | 00    |   year of alarm      |          none     |     1-99           |
 | 2    | 00    |      month  of alarm      |          none    |     1-12           |
 | 3    | 00    |      day  of alarm      |          none   |     1-31           |
 | 4    | 00    |      hour of alarm       |          none   |     0-23           |
 | 5    | 00    |      minutes   of alarm     |          none   |     0-59           |
 | 6    | 00    |      seconds   of alarm     |          none   |     0-59           |
-| 7    | 00    |      alarm type     |          none   |     0-none, 1-err1intrusion, 2-err1movement, 3-err1perimeter, 4-err1ignition, 5- err1silent, otherwise- err1other          |
+| 7    | 00    |      alarm type     |          none   |     0=none, 1=err1intrusion, 2=err1movement, 3=err1perimeter, 4=err1ignition, 5= err1silent, otherwise= err1other          |
 
 | alarm type  |   |
 |---|---|
