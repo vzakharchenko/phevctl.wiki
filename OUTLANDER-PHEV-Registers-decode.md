@@ -252,4 +252,28 @@ The passenger door is open (BCM_PSG_AJAR)      |          ?     |        ?      
 |------|-------|-------------|---------------|----------------|
 | 1    | 00    |      ?      |          ?     |        ?       |
 
+# Register 27
+00 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      ?      |          ?     |        ?       |
+# Register 28
+52 45 4D 4F 54 45 33 37 70 65 65 65 FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF 
+- WiFi SSID name: REMOTE37peee
+# Register 29
+00 01 00 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      WCM_S_PRSNT      |          ?     |        ?       |
+| 2    | 01    |      LHD_RHD      |          ?     |        ?       |
+| 2    | 00    |      ?      |          ?     |        ?       |
+# Register 2C
+00 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      ECU_COMM      |          ?     |        ?       |
+
+# Register C0
+30 30 36 30 30 33 30 30 30 30 10 01 00
+- ECU VERSION: 0060030000
 
