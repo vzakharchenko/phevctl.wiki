@@ -239,6 +239,7 @@ The passenger door is open (BCM_PSG_AJAR)      |          ?     |        ?      
 # Register 25
 0E 00 FF 
 - 12 Volt Battery Charge Scheduler
+
 | byte | value | description | current value | posible values |
 |------|-------|-------------|---------------|----------------|
 | 1    | 0e    |    Hour  (BATT_SH)      |          14     |        0-23       |
@@ -246,5 +247,9 @@ The passenger door is open (BCM_PSG_AJAR)      |          ?     |        ?      
 | 3    | FF    |      Charging (BATT_CHG)      |          ?     |        ?       |
 # Register 26
 00 
+
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      ?      |          ?     |        ?       |
 
 
