@@ -40,7 +40,7 @@
 01 00 FE 07 00 FE 07 00 FE 07 00 FE 07 00 FE 07 
 # Register 06
 00 4A 41 34 4A 32 34 41 35 58 4B 5A 36 30 37 37 31 32 00 01 
-VIN code: JA4J24A5XKZ607712
+- VIN code: JA4J24A5XKZ607712
 # Register 07
 01 
 | byte | value | description | current value | posible values |
@@ -85,7 +85,7 @@ VIN code: JA4J24A5XKZ607712
 | 1    | 00    |      AC_ERROR_STAT       |          ?     |     ?           |
 # Register 12
 15 03 12 0A 18 23 04 
-current date
+- current date
 | byte | value | description | current value | posible values |
 |------|-------|-------------|---------------|----------------|
 | 1    | 15    |      year       |          21     |     1-99           |
@@ -97,8 +97,31 @@ current date
 | 7    | 4    |      day of week       |          Thursday(4)   |     1-7           |
 # Register 13
 00 
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      BUP_ERROR_STAT       |          ?     |     ?           |
 # Register 14
 00 00 00 00 00 00 00 
+- Theft Alarm
+| byte | value | description | current value | posible values |
+|------|-------|-------------|---------------|----------------|
+| 1    | 00    |      year of alarm      |          none     |     1-99           |
+| 2    | 00    |      month  of alarm      |          none    |     1-12           |
+| 3    | 00    |      day  of alarm      |          none   |     1-31           |
+| 4    | 00    |      hour of alarm       |          none   |     0-23           |
+| 5    | 00    |      minutes   of alarm     |          none   |     0-59           |
+| 6    | 00    |      seconds   of alarm     |          none   |     0-59           |
+| 7    | 00    |      alarm type     |          none   |     0-none, 1-err1intrusion, 2-err1movement, 3-err1perimeter, 4-err1ignition, 5- err1silent, otherwise- err1other          |
+
+| alarm type  |   |
+|---|---|
+| err1intrusion  | Pre A/C has stopped. Possible causes of this are as follows: Door is Open. Main battery level is Low. Drive Battery temperature is Low. |
+| err1intrusion  | Theft Alarm Notification. Unauthorized Intrusion Occurred. |
+| err1movement  | Theft Alarm Notification. Illegal Vehicle Movement Occurred. |
+| err1perimeter  | Theft Alarm Notification. The door was opened Illegally. |
+| err1ignition  | Theft Alarm Notification. Illegal Vehicle Movement Occurred. |
+| err1silent  | Theft Alarm Notification. Unauthorized Vibration Occurred. |
+| err1other  | Illegal Access Occurred. |
 # Register 15
 03 4A 41 34 4A 32 34 41 35 58 4B 5A 36 30 37 37 31 32 00 01 
 # Register 16
