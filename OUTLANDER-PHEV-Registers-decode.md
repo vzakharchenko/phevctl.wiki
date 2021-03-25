@@ -182,7 +182,7 @@
 |------|-------|-------------|---------------|----------------|
 | 1    | 23    |      current battery Level       |          35     |      5-94         |
 | 2    | 00    |   BATTERY WARNING STATUS(BATT_LVL_WRN_ON)      |          none     |         none - 0, warning- otherwise      |
-| 3    | 00    |     SLAMP_ACTV (Salon Lamp active ???)      |          ?     |         ?      |
+| 3    | 00    |     Parkking light is on (SLAMP_ACTV)       |          none     |         01-active, 00- none      |
 | 4    | 03    |      HL_SW_MODE      |          ?     |         ?      |
 # Register 1E
 00 00 
@@ -220,7 +220,7 @@
 | 2    | 01    |      THEFT Alarm Status (THEFT_ARM_STAT)      |          active     |        0-inactive, 1-active       |
 | 3    | 00    |      Panic Alarm Status(P_ALARM_STAT)      |          inactive     |        0-inactive, 1-active       |
 | 4    | 02    |      Hazard Lamp status(HAZ_LAMP_STAT)      |          off     |         02-off, 01-0n       |
-| 5    | 02    |      R_LAMP_STAT(Rear Lamp Status???)      |          off     |         02-off, 01-0n        |
+| 5    | 02    |      Salon Lamp(R_LAMP_STAT)      |          off     |         02-off, 01-0n, 03-On        |
 # Register 24
 01 00 00 00 00 00 00 00 00 00 
 | byte | value | description | current value | posible values |
@@ -264,7 +264,7 @@
 | byte | value | description | current value | posible values |
 |------|-------|-------------|---------------|----------------|
 | 1    | 00    |      WCM_S_PRSNT      |          ?     |        ?       |
-| 2    | 01    |      LHD_RHD      |          ?     |        ?       |
+| 2    | 01    |      LHD_RHD      |          LHD     |        01-LHD , 02-RHD       |
 | 2    | 00    |      ?      |          ?     |        ?       |
 # Register 2C
 00 
