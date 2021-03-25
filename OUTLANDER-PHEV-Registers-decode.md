@@ -1,31 +1,30 @@
 # Register 01
 01 01 
-| byte | value | description | current value | posible values |
-|------|-------|-------------|---------------|----------------|
-| 1    | 01    |      BATT_HEAT_TYPE       |        BATT_HEAT_TYPE_B       |        BATT_HEAT_TYPE_A = 0; BATT_HEAT_TYPE_B = 1;  BATT_HEAT_TYPE_NOT_PRESENT = 2; BATT_HEAT_TYPE_SNA = 3;         |
-| 2   | 01    |       OPTION_HTR_PRSNT (HEATER PRESENT)      |       PRESENT        |       1 - PRESENT;  0- NOT         |
+| byte | value | description | current value | posible values | Описание |
+|------|-------|-------------|---------------|----------------|---------|
+| 1    | 01    |      BATT_HEAT_TYPE       |        BATT_HEAT_TYPE_B       |        BATT_HEAT_TYPE_A = 0; BATT_HEAT_TYPE_B = 1; BATT_HEAT_TYPE_NOT_PRESENT = 2; BATT_HEAT_TYPE_SNA = 3;         | Тип подогрева батареи | 
+| 2   | 01    |       OPTION_HTR_PRSNT (HEATER PRESENT)      |       PRESENT        |       1 - PRESENT;  0- NOT         | Устанвлен ли отопитель для климат контроля |
 
 # Register 02
 02 00 00 00 
-| byte | value | description | current value | posible values |
-|------|-------|-------------|---------------|----------------|
-| 1    | 02    |       ?      |         ?      |       ?         |
-| 2    | 00    |       ?     |         ?      |       ?         |
-| 3    | 00    |       KO_WF_CHG_GUN_STATUS_EVR (Battery Warning status)      |        none       |      none=0 topbattwarminginfo_plugin_1 =1, topbattwarminginfo_plugin_2=2,  topbattwarminginfo_warm_1=3,   topbattwarminginfo_warm_2=4,  topbattwarminginfo_stop_1=5,  topbattwarminginfo_stop_2=6,  topbattwarminginfo=7      |
-| 4    | 00    |     ?        |       ?        |      ?          |
+| byte | value | description | current value | posible values | Описание |
+|------|-------|-------------|---------------|----------------|---------|
+| 1    | 02    |       ?      |         ?      |       ?         | |
+| 2    | 00    |       ?     |         ?      |       ?         | |
+| 3    | 00    |       KO_WF_CHG_GUN_STATUS_EVR (Battery Warning status)      |        none       |      none=0 topbattwarminginfo_plugin_1 =1, topbattwarminginfo_plugin_2=2,  topbattwarminginfo_warm_1=3,   topbattwarminginfo_warm_2=4,  topbattwarminginfo_stop_1=5,  topbattwarminginfo_stop_2=6,  topbattwarminginfo=7      | Педупреждение о состоянии батареи |
+| 4    | 00    |     ?        |       ?        |      ?          | |
 
-| KO_WF_CHG_GUN_STATUS_EVR  |   |
-|---|---|
-| topbattwarminginfo_plugin_1  | The vehicle can't run due to a low drive battery temperature. The drive battery is now warming up, please wait.  |
-| topbattwarminginfo_plugin_2  | The vehicle can't run due to a low drive battery temperature. Heating the drive battery is required in order to run, but conditions for heating have not been met. Heating of the drive battery will start when the outside temperature rises and the vehicle is plugged-in, please wait.  |
-| topbattwarminginfo_warm_1  |  The vehicle can now run because the temperature of the drive battery rose |
-| topbattwarminginfo_warm_2  | The vehicle can't run due to a low drive battery temperature. The drive battery is now warming up, please wait.  |
-|  topbattwarminginfo_stop_1 | There is a possibility that the low temperature of the drive battery is causing it not to run. To heat the drive battery, please put the vehicle in the READY state or plug-in the charger.  |
-|  topbattwarminginfo_stop_2 |  The vehicle can\'t run due to a low drive battery temperature. Heating the drive battery is required in order to run, but conditions for heating have not been met. Heating of the drive battery will start when the outside temperature rises and the vehicle is plugged in, please wait. |
-|  topbattwarminginfo |  Please insert the charge cable to prevent low drive battery temp. Warm-up will start upon insertion. |
+| KO_WF_CHG_GUN_STATUS_EVR  |   |   |
+|---|---|---|
+| topbattwarminginfo_plugin_1  | The vehicle can't run due to a low drive battery temperature. The drive battery is now warming up, please wait.  | Невозможно движение автомобиля из-за низкой температуры тяговой батареи. Для прогрева батареи включите режим READY или подключите зарядку.|
+| topbattwarminginfo_plugin_2  | The vehicle can't run due to a low drive battery temperature. Heating the drive battery is required in order to run, but conditions for heating have not been met. Heating of the drive battery will start when the outside temperature rises and the vehicle is plugged-in, please wait.  |  Невозможно движение автомобиля из-за низкой температуры тяговой батареи. Подключите зарядку для прогрева батареи.|
+| topbattwarminginfo_warm_1  |  The vehicle can now run because the temperature of the drive battery rose |  Температура тяговой батареи повысилась, автомобиль может начать движение. |
+| topbattwarminginfo_warm_2  | The vehicle can't run due to a low drive battery temperature. The drive battery is now warming up, please wait.  | Автомобиль не может эксплуатироваться из-за низкой температуры тяговой батареи. Батарея подогревается. Пожалуйста, подождите! |
+|  topbattwarminginfo_stop_1 | There is a possibility that the low temperature of the drive battery is causing it not to run. To heat the drive battery, please put the vehicle in the READY state or plug-in the charger.  | Автомобиль не может эксплуатироваться из-за низкой температуры тяговой батареи. Требуется подогреть батарею, но не обеспечены необходимые условия для подогрева. Пожалуйста, подождите, пока повысится внешняя температура. |
+|  topbattwarminginfo_stop_2 |  The vehicle can\'t run due to a low drive battery temperature. Heating the drive battery is required in order to run, but conditions for heating have not been met. Heating of the drive battery will start when the outside temperature rises and the vehicle is plugged in, please wait. | Автомобиль не может эксплуатироваться из-за низкой температуры тяговой батареи. Необходимо подогреть батарею, но не обеспечены необходимые условия для подогрева. Нагрев батареи начнется, как только внешняя температура повысится и автомобиль будет подключен к зарядному устройству. Пожалуйста, подождите! |
+|  topbattwarminginfo |  Please insert the charge cable to prevent low drive battery temp. Warm-up will start upon insertion. | Пожалуйста, подключите зарядку тяговой батареи для предотвращения понижения температуры. Прогрев батареи начнется после подключения зарядки. |
 
   
-
 # Register 03
 01 75 77 
 | byte | value | description | current value | posible values |
@@ -69,15 +68,15 @@
 | 1    | 00    |      CHG_ERROR_STAT       |          ?     |  ?           |
 # Register 10
 00 00 00 
-| byte | value | description | current value | posible values |
-|------|-------|-------------|---------------|----------------|
-| 1    | 00    |      PRE_AC_STAT       |          none     |     none=0, errACinfo=3           |
-| 2    | 00    |       ?      |        ?       |       ?         |
-| 3    | 00    |        ?     |      ?         |         ?       |
+| byte | value | description | current value | posible values | Описание |
+|------|-------|-------------|---------------|----------------|---------|
+| 1    | 00    |      Pre A/C has stopped (PRE_AC_STAT)       |          none     |     none=0, errACinfo=3           | Предупреждение об остановке климат контроля |
+| 2    | 00    |       ?      |        ?       |       ?         | |
+| 3    | 00    |        ?     |      ?         |         ?       | |
 
-| PRE_AC_STAT  |   |
-|---|---|
-| errACinfo  | Pre A/C has stopped. Possible causes of this are as follows: Door is Open. Main battery level is Low. Drive Battery temperature is Low. |
+| PRE_AC_STAT  |   | |
+|---|---|--|
+| errACinfo  | Pre A/C has stopped. Possible causes of this are as follows: Door is Open. Main battery level is Low. Drive Battery temperature is Low. | Уведомление: предустановленный таймер климат-контроля остановлен. Возможные причины этого заключаются в следующем: Дверь открыта. Низкий уровень заряда тяговой батареи. |
 
 # Register 11
 00 
@@ -109,25 +108,24 @@
 00 00 00 00 00 00 00 
 - Theft Alarm  
 
-| byte | value | description | current value | possible values |
-|------|-------|-------------|---------------|----------------|
-| 1    | 00    |   year of alarm      |          none     |     1-99           |
-| 2    | 00    |      month  of alarm      |          none    |     1-12           |
-| 3    | 00    |      day  of alarm      |          none   |     1-31           |
-| 4    | 00    |      hour of alarm       |          none   |     0-23           |
-| 5    | 00    |      minutes   of alarm     |          none   |     0-59           |
-| 6    | 00    |      seconds   of alarm     |          none   |     0-59           |
-| 7    | 00    |      alarm type     |          none   |     0=none, 1=err1intrusion, 2=err1movement, 3=err1perimeter, 4=err1ignition, 5= err1silent, otherwise= err1other          |
+| byte | value | description | current value | posible values | Описание |
+|------|-------|-------------|---------------|----------------|---------|
+| 1    | 00    |   year of alarm      |          none     |     1-99           | Год |
+| 2    | 00    |      month  of alarm      |          none    |     1-12           | месяц |
+| 3    | 00    |      day  of alarm      |          none   |     1-31           | день |
+| 4    | 00    |      hour of alarm       |          none   |     0-23           | час |
+| 5    | 00    |      minutes   of alarm     |          none   |     0-59           | минуты |
+| 6    | 00    |      seconds   of alarm     |          none   |     0-59           | секунды |
+| 7    | 00    |      Theft Alarm Notification     |          none   |     0=none, 1=err1intrusion, 2=err1movement, 3=err1perimeter, 4=err1ignition, 5= err1silent, otherwise= err1other          | Предупреждение противоугонной системы |
 
-| alarm type  |   |
-|---|---|
-| err1intrusion  | Pre A/C has stopped. Possible causes of this are as follows: Door is Open. Main battery level is Low. Drive Battery temperature is Low. |
-| err1intrusion  | Theft Alarm Notification. Unauthorized Intrusion Occurred. |
-| err1movement  | Theft Alarm Notification. Illegal Vehicle Movement Occurred. |
-| err1perimeter  | Theft Alarm Notification. The door was opened Illegally. |
-| err1ignition  | Theft Alarm Notification. Illegal Vehicle Movement Occurred. |
-| err1silent  | Theft Alarm Notification. Unauthorized Vibration Occurred. |
-| err1other  | Illegal Access Occurred. |
+| alarm type  |   | |
+|---|---|--|
+| err1intrusion  | Theft Alarm Notification. Unauthorized Intrusion Occurred. | Зарегистрировано неавторизированное вторжение|
+| err1movement  | Theft Alarm Notification. Illegal Vehicle Movement Occurred. | Зарегистрировано движение автомобиля |
+| err1perimeter  | Theft Alarm Notification. The door was opened Illegally. | Несанкционированное открытие двери |
+| err1ignition  | Theft Alarm Notification. Illegal Vehicle Movement Occurred. | Попытка доступа незарегистрированным ключем |
+| err1silent  | Theft Alarm Notification. Unauthorized Vibration Occurred. | Зарегистрирована вибрация автомобиля |
+| err1other  | Illegal Access Occurred. | Нелегальный доступ к автомобилю | 
 # Register 15
 03 4A 41 34 4A 32 34 41 35 58 4B 5A 36 30 37 37 31 32 00 01 
 - VIN code: JA4J24A5XKZ607712
@@ -160,7 +158,7 @@
 00 00 01 00 00 
 | byte | value | description | current value | posible values |
 |------|-------|-------------|---------------|----------------|
-| 1    | 00    |      IGN_STAT       |          OFF     |     OFF - 0, ACC-1           |
+| 1    | 00    |      IGN_STAT       |          OFF     |     OFF - 0, otherwise -1           |
 | 2    | 00    |      MANUAL_AC_ON       |          ?     |     ?           |
 | 3    | 01    |      ?       |          ?     |     ?           |
 | 4    | 00    |      ?       |          ?     |     ?           |
