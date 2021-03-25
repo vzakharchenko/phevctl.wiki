@@ -171,17 +171,19 @@
 
 # Register 1C
 02 
-| byte | value | description | current value | posible values |
-|------|-------|-------------|---------------|----------------|
-| 1    | 02    |      AC_MODE_HOT_STAT(The last AC mode)      |       heating        |      1-cooling, 2-heating, 3-windscreen         |
+| byte | value | description | current value | posible values | Описание |
+|------|-------|-------------|---------------|----------------|---------|
+| 1    | 02    |      AC_MODE_HOT_STAT(The last AC mode)      |       heating        |      1-cooling, 2-heating, 3-windscreen         | последний режим климат контроля |
 # Register 1D
 23 00 00 03 
-| byte | value | description | current value | posible values |
-|------|-------|-------------|---------------|----------------|
-| 1    | 23    |      current battery Level       |          35     |      5-94         |
-| 2    | 00    |   BATTERY WARNING STATUS(BATT_LVL_WRN_ON)      |          none     |         none - 0, warning- otherwise      |
-| 3    | 00    |     Parkking light is on (SLAMP_ACTV)       |          none     |         01-active, 00- none      |
-| 4    | 03    |      HL_SW_MODE      |          ?     |         ?      |
+| byte | value | description | current value | posible values | Описание |
+|------|-------|-------------|---------------|----------------|---------|
+| 1    | 23    |      current battery Level       |          35     |      5-94         | Текущий уровень батареи |
+| 2    | 00    |   BATTERY HEATING STATUS(BATT_LVL_WRN_ON)      |          off     |         off - 0, heating- 3      | Включен ли подогрев батареи |
+| 3    | 00    |     Parking light is on (SLAMP_ACTV)       |          none     |         01-active, 00- none      | Парковочные огни |
+| 4    | 03    |      HL_SW_MODE      |          ?     |         ?      | |
+
+
 # Register 1E
 00 00 
 | byte | value | description | current value | posible values |
@@ -212,30 +214,30 @@
 | 6    | 00    |      ?      |          ?     |        ?       |
 # Register 23
 00 01 00 02 02 
-| byte | value | description | current value | posible values |
-|------|-------|-------------|---------------|----------------|
-| 1    | 00    |      PRE_AC_ACT      |          none     |        none - 0, activated-1       |
-| 2    | 01    |      THEFT Alarm Status (THEFT_ARM_STAT)      |          active     |        0-inactive, 1-active       |
-| 3    | 00    |      Panic Alarm Status(P_ALARM_STAT)      |          inactive     |        0-inactive, 1-active       |
-| 4    | 02    |      Hazard Lamp status(HAZ_LAMP_STAT)      |          off     |         02-off, 01-0n       |
-| 5    | 02    |      Salon Lamp(R_LAMP_STAT)      |          off     |         02-off, 01-0n, 03-On        |
+| byte | value | description | current value | posible values | Описание |
+|------|-------|-------------|---------------|----------------|---------|
+| 1    | 00    |      PRE_AC_ACT      |          none     |        none - 0, activated-1       | Активен ли климат контроль|
+| 2    | 01    |      THEFT Alarm Status (THEFT_ARM_STAT)      |          active     |        0-inactive, 1-active       | Активна ли штатная сигнализация |
+| 3    | 00    |      Panic Alarm Status(P_ALARM_STAT)      |          inactive     |        0-inactive, 1-active       | Активена panic alarm|
+| 4    | 02    |      Hazard Lamp status(HAZ_LAMP_STAT)      |          off     |         02-off, 01-0n       | активна ли аварийка|
+| 5    | 02    |      Salon Lamp(R_LAMP_STAT)      |          off     |         02-off, 01-0n, 03-On        | включен ли салоный свет|
 # Register 24
 01 00 00 00 00 00 00 00 00 00 
-| byte | value | description | current value | posible values |
-|------|-------|-------------|---------------|----------------|
-| 1    | 01    |      doors Lock status      |          locked     |        02 -unlocked 01 locked     |
+| byte | value | description | current value | posible values | Описание |
+|------|-------|-------------|---------------|----------------|---------|
+| 1    | 01    |      doors Lock status      |          locked     |        02 -unlocked 01 locked     | Закрыты ли двери|
 | 2    | 00    |      ?      |          ?     |        ?       |
-| 3    | 00    |      KEY_IN_IGN      |          ?     |        ?       |
-| 4    | 00    |      The driver's door is open (BCM_DRV_AJAR)      |          ?     |        ?       |
-| 5    | 00    |      The passenger door is open (BCM_PSG_AJAR)      |          ?     |        ?       |
-| 6    | 00    |      Rear right door open (R_R_AJAR)      |          ?     |        ?       |
-| 7    | 00    |      Rear left door open (L_R_AJAR)      |          ?     |        ?       |
-| 8    | 00    |      The trunk is open(TLG_AJAR)      |          ?     |        ?       |
-| 9    | 00    |      The hood is open(HOOD_AJAR)      |          ?     |        ?       |
-| 10    | 00    |      head lights is actived (LOBEAM_ON)      |          none     |        01-activated, 00 - none       |
+| 3    | 00    |      KEY_IN_IGN      |          ?     |        ?       | |
+| 4    | 00    |      The driver's door is open (BCM_DRV_AJAR)      |          ?     |        ?       | Открыта ли водительская дверь |
+| 5    | 00    |      The passenger door is open (BCM_PSG_AJAR)      |          ?     |        ?       | Открыта ли пассажирская дверь |
+| 6    | 00    |      Rear right door open (R_R_AJAR)      |          ?     |        ?       | Открыта ли правая задняя дверь |
+| 7    | 00    |      Rear left door open (L_R_AJAR)      |          ?     |        ?       | Открыта ли левая задняя дверь |
+| 8    | 00    |      The trunk is open(TLG_AJAR)      |          ?     |        ?       | Открыт ли багажник |
+| 9    | 00    |      The hood is open(HOOD_AJAR)      |          ?     |        ?       | Открыт ли капот |
+| 10    | 00    |      head lights is actived (LOBEAM_ON)      |          none     |        01-activated, 00 - none       | Включены ли фары |
 # Register 25
 0E 00 FF 
-- 12 Volt Battery Charge Scheduler
+- 12 Volt Battery Charge Scheduler (Расписание когда включается зарядка 12 вольтовой батареи)
 
 | byte | value | description | current value | posible values |
 |------|-------|-------------|---------------|----------------|
