@@ -234,7 +234,7 @@
 | 7    | 00    |      Rear left door open (L_R_AJAR)      |          ?     |        ?       |
 | 8    | 00    |      The trunk is open(TLG_AJAR)      |          ?     |        ?       |
 | 9    | 00    |      The hood is open(HOOD_AJAR)      |          ?     |        ?       |
-| 10    | 00    |      parking light is actived (LOBEAM_ON)      |          ?     |        ?       |
+| 10    | 00    |      head lights is actived (LOBEAM_ON)      |          none     |        01-activated, 00 - none       |
 # Register 25
 0E 00 FF 
 - 12 Volt Battery Charge Scheduler
