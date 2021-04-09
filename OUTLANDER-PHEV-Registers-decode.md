@@ -47,9 +47,9 @@
 | 1    | 01    |      ?      |         ?      |       ?         |
 # Register 0B
 01 
-| byte | value | description | current value | posible values |
-|------|-------|-------------|---------------|----------------|
-| 1    | 01    |     ?      |         ?      |       ?         |
+| byte | value | description | current value | posible values | Описание |
+|------|-------|-------------|---------------|----------------|---------|
+| 1    | 01    |     Pre air conditioning control       |        cannot be controlled      |       00- can be controlled / 01 -cannot be controlled      |        Возможно ли работать удаленно с климат контролем      |
 # Register 0C
 01 
 | byte | value | description | current value | posible values |
